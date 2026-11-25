@@ -18,6 +18,14 @@ const versions = [
         directory: "tranditional",
     },
     {
+        id: "traditional-pinyin",
+        label: "純繁體－拼音",
+        mode: "traditional",
+        pronunciation: "pinyin",
+        filename: "dicthtml-CN.zip",
+        directory: "tranditional",
+    },
+    {
         id: "combined-bpmf",
         label: "繁體＋簡體－注音",
         mode: "combined",

@@ -3,6 +3,46 @@ const test = require("node:test");
 const { organizeEntries } = require("./data");
 const { createRows, serializeCsv } = require("./export");
 
+test("純繁體拼音與純繁體注音共用收錄模式，輸出路徑不衝突", () => {
+    const { versions } = require("./config");
+    const bpmf = versions.find((version) => version.id === "traditional-bpmf");
+    const pinyin = versions.find(
+        (version) => version.id === "traditional-pinyin",
+    );
+    assert.equal(pinyin.mode, "traditional");
+    assert.equal(pinyin.mode, bpmf.mode);
+    assert.equal(pinyin.pronunciation, "pinyin");
+    assert.notEqual(pinyin.destination, bpmf.destination);
+    assert.equal(
+        new Set(versions.map((v) => v.destination)).size,
+        versions.length,
+    );
+    const rows = createRows(
+        {
+            primary: organizeEntries([
+                {
+                    title: "字",
+                    heteronyms: [
+                        {
+                            bopomofo: "ㄗˋ",
+                            pinyin: "zì",
+                            definitions: [{ def: "測試釋義。" }],
+                        },
+                    ],
+                },
+            ]),
+            auxiliary: null,
+        },
+        pinyin.pronunciation,
+    );
+    assert.deepEqual(
+        rows.map((row) => row.title),
+        ["字"],
+    );
+    assert.ok(rows[0].html.includes("zì"));
+    assert.ok(!rows[0].html.includes("ㄗˋ"));
+});
+
 test("CSV 正確跳脫逗號、雙引號及換行，不輸出假字頭標頭", () => {
     const csv = serializeCsv([{ title: "字", html: '例："甲,乙"\n下一行' }]);
     assert.equal(csv, '字,"例：""甲,乙""\n下一行"\n');

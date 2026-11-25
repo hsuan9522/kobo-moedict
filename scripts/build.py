@@ -68,5 +68,5 @@ def build(selection):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('version', nargs='?', default='all',
-                        choices=['all', 'traditional-bpmf', 'combined-bpmf', 'combined-pinyin'])
+                        choices=['all', 'traditional-bpmf', 'traditional-pinyin', 'combined-bpmf', 'combined-pinyin'])
     build(parser.parse_args().version)

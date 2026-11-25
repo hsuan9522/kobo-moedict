@@ -1,6 +1,6 @@
 # Kobo 萌典建置規格
 
-本文件描述目前正式建置流程。三版本均由 `scripts/build.py`、`format/export.js`、
+本文件描述目前正式建置流程。四版本均由 `scripts/build.py`、`format/export.js`、
 `format/render.js` 產生，不再維護獨立 sample 規則。
 
 ## 版本與字頭
@@ -8,6 +8,7 @@
 | ID               | 內容                     | 讀音 | 成品                                    |
 | ---------------- | ------------------------ | ---- | --------------------------------------- |
 | traditional-bpmf | 僅教育部                 | 注音 | dictionary/tranditional/dicthtml-TW.zip |
+| traditional-pinyin | 僅教育部               | 拼音 | dictionary/tranditional/dicthtml-CN.zip |
 | combined-bpmf    | 教育部優先、兩岸詞典補缺 | 注音 | dictionary/dicthtml-TW.zip              |
 | combined-pinyin  | 與繁簡注音相同內容與順序 | 拼音 | dictionary/dicthtml-CN.zip              |
 
@@ -90,11 +91,11 @@
 - 打包至新暫存目錄，失敗保留供檢查；所有指定版本驗證通過才更新正式下載檔。
 - 驗證 ZIP CRC、MARISA words 索引、所有字頭唯一性與 Unicode 單字限制，並逐筆比對完整 HTML 與 CSV。
 - dictionary/build-manifest.json 記錄此次產物與雜湊；output 下皆可刪除重建。
-- scripts/preview.js 使用相同正式渲染器重建 33 個代表字例的三版本預覽，輸出至 demo/index.html；demo 納入 Git。
+- scripts/preview.js 使用相同正式渲染器重建 33 個代表字例的四版本預覽，輸出至 demo/index.html；demo 納入 Git。
 
 ## 程式組織與格式
 
-- `format/config.js`：三版本與路徑設定。
+- `format/config.js`：四版本與路徑設定。
 - `format/data.js`：來源讀取、缺字代碼、資料正規化、字頭篩選、繁簡分組與引用查找索引。
 - `format/readings.js`：來源編號、顯示編號、異體字排序與借音。
 - `format/references.js`：引用辨識、def/link 展開政策、目標讀音選取與引用報告。
@@ -138,7 +139,7 @@ MARISA 索引及**每一字頭的完整 HTML**。所有指定版本通過後，�
 python scripts/extract-reading-orders.py /path/to/dict_revised_1.xlsx
 ```
 
-重新產生 33 個代表字例的三版本 HTML 預覽：
+重新產生 33 個代表字例的四版本 HTML 預覽：
 
 ```sh
 node scripts/preview.js
